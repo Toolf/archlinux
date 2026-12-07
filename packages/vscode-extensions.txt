@@ -1,0 +1,22 @@
+# Theme
+jdinhlife.gruvbox
+pkief.material-icon-theme
+
+# Python
+ms-python.python
+ms-python.vscode-pylance
+charliermarsh.ruff
+
+# Rust
+rust-lang.rust-analyzer
+vadimcn.vscode-lldb
+tamasfe.even-better-toml
+
+# Clojure
+betterthantomorrow.calva
+
+# General
+eamodio.gitlens
+ms-azuretools.vscode-docker
+usernamehw.errorlens
+# vscodevim.vim

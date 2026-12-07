@@ -1,0 +1,22 @@
+# Hyprland core
+hyprland hyprlock hypridle hyprpicker hyprpolkitagent hyprland-qtutils uwsm libnewt
+xdg-desktop-portal-hyprland xdg-desktop-portal-gtk qt5-wayland qt6-wayland
+
+# Shell UI: bar, launcher, notifications, wallpaper, power menu
+waybar rofi mako libnotify swaybg wlogout
+
+# Clipboard, screenshots, media keys
+wl-clipboard cliphist grim slurp swappy brightnessctl playerctl
+
+# Login screen
+greetd greetd-tuigreet
+
+# Apps
+kitty firefox thunar thunar-archive-plugin thunar-volman gvfs tumbler file-roller imv mpv nwg-look
+
+# Fonts
+ttf-jetbrains-mono-nerd inter-font noto-fonts noto-fonts-emoji noto-fonts-cjk
+
+# Gruvbox theming (AUR)
+gruvbox-gtk-theme-git gruvbox-plus-icon-theme-git bibata-cursor-theme-bin papirus-icon-theme
+imagemagick

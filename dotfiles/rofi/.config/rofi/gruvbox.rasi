@@ -1,0 +1,75 @@
+/* Rofi: Gruvbox Dark */
+* {
+  bg:      #282828;
+  bg-alt:  #3c3836;
+  bg-sel:  #504945;
+  fg:      #ebdbb2;
+  fg-dim:  #a89984;
+  accent:  #fabd2f;
+  urgent:  #fb4934;
+
+  background-color: transparent;
+  text-color: @fg;
+  font: "JetBrainsMono Nerd Font 12";
+}
+
+window {
+  width: 640px;
+  background-color: @bg;
+  border: 2px;
+  border-color: @accent;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+mainbox {
+  spacing: 14px;
+  children: [ inputbar, listview ];
+}
+
+inputbar {
+  background-color: @bg-alt;
+  border-radius: 10px;
+  padding: 10px 14px;
+  spacing: 10px;
+  children: [ prompt, entry ];
+}
+
+prompt { text-color: @accent; }
+
+entry {
+  placeholder: "Search…";
+  placeholder-color: @fg-dim;
+}
+
+listview {
+  lines: 8;
+  columns: 1;
+  spacing: 4px;
+  scrollbar: false;
+  fixed-height: false;
+}
+
+element {
+  padding: 8px 12px;
+  border-radius: 8px;
+  spacing: 12px;
+}
+
+element normal.normal,
+element alternate.normal { background-color: transparent; }
+
+element selected.normal {
+  background-color: @bg-sel;
+  text-color: @accent;
+}
+
+element normal.urgent,
+element selected.urgent { text-color: @urgent; }
+
+element-icon { size: 24px; }
+
+element-text {
+  text-color: inherit;
+  vertical-align: 0.5;
+}

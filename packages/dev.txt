@@ -1,0 +1,18 @@
+# Build toolchain
+gcc clang cmake pkgconf lldb
+
+# Python (uv manages Python versions, virtualenvs and CLI tools)
+python uv
+
+# Rust (rustup manages toolchains), plus bacon for background checking
+rustup bacon
+
+# Clojure / JVM
+jdk-openjdk clojure leiningen rlwrap
+babashka-bin clj-kondo-bin clojure-lsp-bin
+
+# Containers
+docker docker-compose docker-buildx lazydocker
+
+# Editors and runtimes (Node is needed by some Neovim language servers)
+visual-studio-code-bin nodejs npm

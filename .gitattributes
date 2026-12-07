@@ -1,0 +1,4 @@
+# Everything here runs on Linux: always use LF line endings, even when edited on Windows.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

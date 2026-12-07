@@ -1,0 +1,9 @@
+# Shell + prompt
+zsh zsh-completions zsh-autosuggestions zsh-syntax-highlighting starship
+
+# Modern CLI tools
+eza bat fd ripgrep fzf zoxide jq tldr git-delta lazygit github-cli tmux
+yazi ffmpegthumbnailer poppler
+
+# Editor
+neovim tree-sitter-cli

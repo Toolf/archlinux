@@ -1,0 +1,17 @@
+# Core tools
+base-devel git stow curl wget rsync unzip zip p7zip man-db man-pages less pciutils
+
+# AMD Radeon graphics (Mesa includes VA-API video decoding)
+linux-firmware mesa vulkan-radeon vulkan-icd-loader vulkan-tools libva-utils
+
+# Audio
+pipewire pipewire-pulse pipewire-alsa pipewire-jack wireplumber pavucontrol
+
+# Network / Bluetooth
+networkmanager network-manager-applet bluez bluez-utils blueman
+
+# System
+btrfs-progs snapper snap-pac power-profiles-daemon reflector
+
+# Monitoring
+btop nvtop fastfetch
