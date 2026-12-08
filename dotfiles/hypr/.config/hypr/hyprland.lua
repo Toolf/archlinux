@@ -126,7 +126,7 @@ local function bind(key, dispatcher, flags)
 end
 
 local function dispatch(key, command, flags)
-    bind(key, hl.dsp.exec_cmd("hyprctl dispatch " .. command), flags)
+    bind(key, hl.dispatch(command), flags)
 end
 
 local function run(key, command, flags)
