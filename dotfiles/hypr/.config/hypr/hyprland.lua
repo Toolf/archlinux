@@ -125,13 +125,62 @@ local function bind(key, dispatcher, flags)
     hl.bind(mod .. " + " .. key, dispatcher, flags)
 end
 
-local function dispatch(key, command, flags)
-    bind(key, hl.dsp[command](), flags)
+local function dispatch(key, dispatcher, flags)
+    bind(key, dispatcher, flags)
 end
 
 local function run(key, command, flags)
     bind(key, hl.dsp.exec_cmd(command), flags)
 end
+
+-- ── Window management ───────────────────────────────────────
+dispatch("Q", hl.dsp.window.close())
+dispatch("T", hl.dsp.window.float())
+dispatch("F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+dispatch("M", hl.dsp.window.fullscreen({ mode = "maximized" }))
+dispatch("P", hl.dsp.window.pseudo())
+dispatch("S", hl.dsp.layout("togglesplit"))
+
+-- ── Focus: Vim keys and arrows ──────────────────────────────
+dispatch("H", hl.dsp.focus({ direction = "l" }))
+dispatch("L", hl.dsp.focus({ direction = "r" }))
+dispatch("K", hl.dsp.focus({ direction = "u" }))
+dispatch("J", hl.dsp.focus({ direction = "d" }))
+
+dispatch("LEFT", hl.dsp.focus({ direction = "l" }))
+dispatch("RIGHT", hl.dsp.focus({ direction = "r" }))
+dispatch("UP", hl.dsp.focus({ direction = "u" }))
+dispatch("DOWN", hl.dsp.focus({ direction = "d" }))
+
+-- ── Move windows ────────────────────────────────────────────
+dispatch("SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+dispatch("SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+dispatch("SHIFT + K", hl.dsp.window.move({ direction = "up" }))
+dispatch("SHIFT + J", hl.dsp.window.move({ direction = "down" }))
+
+-- ── Resize windows ──────────────────────────────────────────
+dispatch("CTRL + H", hl.dsp.window.resize({ x = -40, y = 0 }))
+dispatch("CTRL + L", hl.dsp.window.resize({ x = 40, y = 0 }))
+dispatch("CTRL + K", hl.dsp.window.resize({ x = 0, y = -40 }))
+dispatch("CTRL + J", hl.dsp.window.resize({ x = 0, y = 40 }))
+
+-- ── Workspaces 1-9 ──────────────────────────────────────────
+for i = 1, 9 do
+    dispatch(tostring(i), hl.dsp.focus({ workspace = i }))
+    dispatch("SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+end
+
+dispatch("0", hl.dsp.focus({ workspace = 10 }))
+dispatch("SHIFT + 0", hl.dsp.window.move({ workspace = 10 }))
+
+-- Relative workspaces
+dispatch("mouse_down", hl.dsp.focus({ workspace = "r+1" }))
+dispatch("mouse_up", hl.dsp.focus({ workspace = "r-1" }))
+
+-- ── Scratchpad ──────────────────────────────────────────────
+dispatch("GRAVE", hl.dsp.workspace.toggle_special("scratch"))
+dispatch("SHIFT + GRAVE",
+    hl.dsp.window.move({ workspace = "special:scratch" }))
 
 -- Applications
 run("RETURN", "uwsm app -- " .. terminal)
@@ -140,50 +189,6 @@ run("E", "uwsm app -- " .. fileManager)
 run("B", "uwsm app -- " .. browser)
 run("C", "uwsm app -- " .. editor)
 run("V", "cliphist list | rofi -dmenu -p Clipboard | cliphist decode | wl-copy")
-
--- Window management
-dispatch("Q", "killactive")
-dispatch("T", "togglefloating")
-dispatch("F", "fullscreen 0")
-dispatch("M", "fullscreen 1")
-dispatch("P", "pseudo")
-dispatch("S", "layoutmsg togglesplit")
-
--- Focus: Vim keys and arrows
-dispatch("H", "movefocus l")
-dispatch("L", "movefocus r")
-dispatch("K", "movefocus u")
-dispatch("J", "movefocus d")
-dispatch("LEFT", "movefocus l")
-dispatch("RIGHT", "movefocus r")
-dispatch("UP", "movefocus u")
-dispatch("DOWN", "movefocus d")
-
--- Move windows
-bind("SHIFT + H", hl.dsp.window.move({ direction = "left" }))
-bind("SHIFT + L", hl.dsp.window.move({ direction = "right" }))
-bind("SHIFT + K", hl.dsp.window.move({ direction = "up" }))
-bind("SHIFT + J", hl.dsp.window.move({ direction = "down" }))
-
--- Resize windows
-dispatch("CTRL + H", "resizeactive -40 0")
-dispatch("CTRL + L", "resizeactive 40 0")
-dispatch("CTRL + K", "resizeactive 0 -40")
-dispatch("CTRL + J", "resizeactive 0 40")
-
--- Workspaces 1-9
-for i = 1, 9 do
-    dispatch(tostring(i), "workspace " .. i)
-    dispatch("SHIFT + " .. i, "movetoworkspace " .. i)
-end
-dispatch("0", "workspace 10")
-dispatch("SHIFT + 0", "movetoworkspace 10")
-dispatch("mouse_down", "workspace e+1")
-dispatch("mouse_up", "workspace e-1")
-
--- Scratchpad
-dispatch("GRAVE", "togglespecialworkspace scratch")
-dispatch("SHIFT + GRAVE", "movetoworkspace special:scratch")
 
 -- Mouse: Super + left drag moves, Super + right drag resizes
 bind("mouse:272", hl.dsp.window.drag(), { mouse = true })
