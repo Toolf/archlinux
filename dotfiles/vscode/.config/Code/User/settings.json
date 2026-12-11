@@ -41,5 +41,6 @@
   "calva.prettyPrintingOptions": { "enabled": true, "printEngine": "pprint", "width": 100 },
 
   "git.autofetch": true,
-  "git.confirmSync": false
+  "git.confirmSync": false,
+  "claudeCode.newLook": true
 }

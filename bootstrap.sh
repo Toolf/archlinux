@@ -9,7 +9,7 @@ export REPO_DIR
 # shellcheck source=scripts/lib.sh
 source "$REPO_DIR/scripts/lib.sh"
 
-steps=(00-preflight 01-base 02-desktop 03-shell 04-dev 05-dotfiles 06-theme 07-services)
+steps=(00-preflight 01-base 02-desktop 03-shell 04-dev 05-dotfiles 06-theme 07-services 08-samba)
 if [[ $# -gt 0 ]]; then
   steps=("$@")
 fi

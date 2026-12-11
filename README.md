@@ -16,6 +16,7 @@ A reproducible development workstation: **Arch Linux**, the **Hyprland** tiling 
 | Rust | rustup · rust-analyzer · clippy · bacon · lldb |
 | Clojure | OpenJDK · Clojure CLI · Leiningen · babashka · clojure-lsp · clj-kondo · Calva / Conjure |
 | Containers | Docker + Compose · lazydocker |
+| File sharing | Samba: `~/public` shared on the LAN |
 | Safety net | Btrfs + snapper (snapshot before and after every pacman transaction) |
 
 ---
@@ -69,6 +70,7 @@ bash bootstrap.sh 05-dotfiles 06-theme
 | `05-dotfiles` | Symlinks `dotfiles/*` into `~` with GNU stow (existing files go to `~/.dotfiles-backup/`) |
 | `06-theme` | Wallpaper, GTK theme, gsettings, cursor, btop theme |
 | `07-services` | NetworkManager, Bluetooth, Docker, greetd login screen |
+| `08-samba` | Shares `~/public` over Samba on the LAN (asks for a Samba password once) |
 
 ## 3. First login checklist
 
@@ -81,6 +83,9 @@ bash bootstrap.sh 05-dotfiles 06-theme
       and log out and back in (`Super + Shift + M`).
       More Gruvbox wallpapers: <https://github.com/AngelJumbo/gruvbox-wallpapers>
 - [ ] `sudo snapper -c root list` shows snapshots
+- [ ] From another machine, open `\\<hostname>\public` (Windows) or `smb://<hostname>/public`
+      and log in as your user with the Samba password. Only `192.168.0.*` may connect: change
+      `hosts allow` in `system/samba/smb.conf` for another subnet, then `bash bootstrap.sh 08-samba`.
 
 ## Keybindings
 
@@ -137,6 +142,7 @@ bootstrap.sh             runs scripts/ in order
 scripts/                 one script per step, shared helpers in lib.sh
 packages/*.txt           package lists (repo and AUR mixed, installed with paru)
 dotfiles/<app>/...       mirrors $HOME, linked with GNU stow
+system/                  configs for /etc, installed by their step script
 wallpapers/              images copied to ~/.local/share/wallpapers
 ```
 
